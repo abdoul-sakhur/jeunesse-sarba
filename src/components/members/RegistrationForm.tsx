@@ -306,7 +306,7 @@ export function RegistrationForm({ initial, onDone }: { initial?: LocalMember; o
               className={cn('input uppercase', errors.nom && 'input-error')}
               value={form.nom}
               onChange={(e) => set('nom', e.target.value)}
-              placeholder="Ex : KOUASSI"
+              placeholder="Ex : SARBA"
               autoComplete="family-name"
             />
           </Field>
@@ -316,7 +316,7 @@ export function RegistrationForm({ initial, onDone }: { initial?: LocalMember; o
               className={cn('input capitalize', errors.prenoms && 'input-error')}
               value={form.prenoms}
               onChange={(e) => set('prenoms', e.target.value)}
-              placeholder="Ex : Aya Marie"
+              placeholder="Ex : Ousmane"
               autoComplete="given-name"
             />
           </Field>
