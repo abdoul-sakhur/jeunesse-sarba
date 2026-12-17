@@ -1,0 +1,23 @@
+# Stack isolée : ne touche à aucun autre conteneur existant sur le VPS.
+services:
+  jeunesse-sarba:
+    container_name: jeunesse-sarba-web
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL}
+    ports:
+      # Port hôte configurable (3080 par défaut pour éviter tout conflit avec 80/443/3000)
+      - "${APP_PORT:-3080}:3000"
+    restart: unless-stopped
+    mem_limit: 512m
+    networks:
+      - jeunesse-sarba-net
+
+networks:
+  jeunesse-sarba-net:
+    name: jeunesse-sarba-net
+    driver: bridge
