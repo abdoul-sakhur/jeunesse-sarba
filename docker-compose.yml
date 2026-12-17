@@ -16,8 +16,12 @@ services:
     mem_limit: 512m
     networks:
       - jeunesse-sarba-net
+      - traefik-net
 
 networks:
   jeunesse-sarba-net:
     name: jeunesse-sarba-net
     driver: bridge
+  traefik-net:
+    name: projet-informeci_default
+    external: true
